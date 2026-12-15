@@ -1,0 +1,33 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="eyebrow">Кафе-сладкарница в {{ site.city }}</p>
+    <h1 id="hero-title">Домашни пасти и&nbsp;торти <span class="accent">по&nbsp;поръчка</span></h1>
+    <p class="lede">Пасти от витрината, торти с надпис за всеки повод и ароматно кафе. На Владо Черноземски 3В, всеки ден от 8 до 20 часа.</p>
+    <div class="hero__actions">
+      <a class="btn" href="tel:{{ site.phone | remove: ' ' }}">Обадете се: {{ site.phone }}</a>
+      <a class="textlink" href="#pasti">Вижте пастите</a>
+    </div>
+  </div>
+
+  <div class="order">
+    <div class="cake" aria-hidden="true">
+      <div class="cake__top">
+        <span class="pearl" style="--a: 20deg"></span>
+        <span class="pearl pearl--dark" style="--a: 48deg"></span>
+        <span class="pearl pearl--pink" style="--a: 75deg"></span>
+        <span class="pearl" style="--a: 140deg"></span>
+        <span class="pearl pearl--dark" style="--a: 165deg"></span>
+        <span class="pearl pearl--pink" style="--a: 200deg"></span>
+        <span class="pearl" style="--a: 255deg"></span>
+        <span class="pearl pearl--dark" style="--a: 290deg"></span>
+        <span class="pearl pearl--pink" style="--a: 325deg"></span>
+        <div class="plaque-wrap">
+          <p class="plaque" id="plaque-text">Честит рожден ден!</p>
+        </div>
+      </div>
+    </div>
+    <label for="plaque-input">Какво да пише на тортата?</label>
+    <input id="plaque-input" type="text" maxlength="36" autocomplete="off" placeholder="Например: ЧРД, тате!">
+    <p class="hint">Кажете ни надписа, когато поръчвате. Изписваме го на ръка, с шоколад.</p>
+  </div>
+</section>

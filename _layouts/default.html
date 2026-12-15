@@ -1,28 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="bg">
 {% include head.html %}
 
-<body id="page-top" class="index">
+<body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NHXRJKXR"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  <a class="skip" href="#main">Към съдържанието</a>
   {% include nav.html %}
-  {% include header.html %}
-  {% include portfolio_grid.html %}
-  {% include about.html %}
+  <main id="main">
+    {% include hero.html %}
+    {% include pastries.html %}
+    {% include cakes.html %}
+    {% include visit.html %}
+  </main>
+  {% include footer.html %}
 
-  {% if site.contact == "static" %}
-  {% include contact_static.html %}
-  {% elsif site.contact == "disqus" %}
-  {% include contact_disqus.html %}
-  {% else %}
-  {% include contact.html %}
-  {% endif %}
-
-  {% include modals.html %}
-  {% include js.html %}
+  <script src="js/enaleks.js" defer></script>
 </body>
 
 </html>

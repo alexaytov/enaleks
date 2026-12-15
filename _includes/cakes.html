@@ -1,0 +1,20 @@
+<section class="cakes" id="torti" aria-labelledby="torti-title">
+  <div class="section">
+    <header class="section-head">
+      <p class="eyebrow">По поръчка</p>
+      <h2 id="torti-title">Торти с надпис</h2>
+      <p>Рождени и имени дни, детски празници. Обадете се и ни кажете повода, за колко души е тортата и какво да пише на нея.</p>
+      <a class="btn" href="tel:{{ site.phone | remove: ' ' }}">Поръчайте на {{ site.phone }}</a>
+    </header>
+    <ul class="cake-wall" role="list">
+      {% for cake in site.cakes %}
+      <li>
+        <figure>
+          <img src="img/cakes/{{ cake.img }}" alt="{{ cake.alt }}" loading="lazy">
+          {% if cake.caption %}<figcaption class="tag"><span>{{ cake.caption }}</span></figcaption>{% endif %}
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

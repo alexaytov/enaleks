@@ -1,0 +1,46 @@
+<section class="menu" id="pasti" aria-labelledby="pasti-title">
+  <div class="section">
+    <header class="section-head">
+      <p class="eyebrow">Всеки ден във витрината</p>
+      <h2 id="pasti-title">Пасти</h2>
+      <p>Отворете всяка паста, за да видите описанието и всички съставки. Ядките и желатинът са отбелязани, за да ги забележите веднага.</p>
+    </header>
+    {% assign flagged = "орехи,лешници,бадеми,желатин" | split: "," %}
+    <ul class="pastries" role="list">
+      {% for post in site.posts %}
+      <li class="pastry">
+        <img src="img/portfolio/{{ post.img }}" alt="Паста „{{ post.title }}“" width="2048" height="1152" loading="lazy">
+        <div class="pastry__text">
+        <h3>{{ post.title }}</h3>
+        {% if post.tagline %}
+        <p class="pastry__tagline">{{ post.tagline }}</p>
+        {% endif %}
+        {% if post.description %}
+        <button class="more" type="button" data-opens="pasta-{{ post.modal-id }}">Описание и съставки</button>
+        {% endif %}
+        </div>
+        {% if post.description %}
+        <dialog class="sheet" id="pasta-{{ post.modal-id }}" aria-labelledby="pasta-{{ post.modal-id }}-title">
+          <div class="sheet__inner">
+            <form method="dialog">
+              <button class="sheet__close" aria-label="Затвори">×</button>
+            </form>
+            <img src="img/portfolio/{{ post.img }}" alt="" width="2048" height="1152" loading="lazy">
+            <div class="sheet__body">
+              <h2 id="pasta-{{ post.modal-id }}-title">{{ post.title }}</h2>
+              <p class="sheet__text">{{ post.description }}</p>
+              {% if post.ingredients %}
+              <p class="label">Съставки</p>
+              <ul class="chips" role="list">
+                {% for ingredient in post.ingredients %}<li{% if flagged contains ingredient %} class="flag"{% endif %}>{{ ingredient }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          </div>
+        </dialog>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

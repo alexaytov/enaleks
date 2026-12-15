@@ -2,6 +2,7 @@
 layout: default
 modal-id: 1
 title: Амор
+tagline: Бял шоколад и хрупкави орехи
 date: 2014-07-15
 img: amor.jpg
 alt: image-alt
