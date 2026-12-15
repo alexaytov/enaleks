@@ -29,3 +29,7 @@ cwebp -q 78 -resize 1280 0 photo.jpg -o img/portfolio/name-1280.webp
 ```
 
 Ingredients listed in `_includes/pastries.html` (`flagged`) are highlighted on the page so visitors who avoid nuts or gelatin can spot them.
+
+## Rights
+
+© ЕНАлекс. All rights reserved. The photos, texts and logo belong to ЕНАлекс and may not be reused without permission.
