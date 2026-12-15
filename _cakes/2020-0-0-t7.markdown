@@ -1,9 +1,9 @@
 ---
-layout: default
 modal-id: 107
 title: Торта
 date: 2014-07-15
-img: t7.jpg
+img: t7
+img_width: 960
 alt: Торта с дърво от розови захарни цветчета
 caption: Цъфнала череша
 ---

@@ -7,32 +7,33 @@
     </header>
     {% assign flagged = "орехи,лешници,бадеми,желатин" | split: "," %}
     <ul class="pastries" role="list">
-      {% for post in site.posts %}
+      {% assign pastries = site.pastries | sort: "order" %}
+      {% for pastry in pastries %}
       <li class="pastry">
-        <img src="img/portfolio/{{ post.img }}" alt="Паста „{{ post.title }}“" width="2048" height="1152" loading="lazy">
+        <img src="/img/portfolio/{{ pastry.img }}-640.webp" srcset="/img/portfolio/{{ pastry.img }}-640.webp 640w, /img/portfolio/{{ pastry.img }}-1280.webp 1280w" sizes="11.5rem" alt="Паста „{{ pastry.title }}“" width="640" height="360" loading="lazy">
         <div class="pastry__text">
-        <h3>{{ post.title }}</h3>
-        {% if post.tagline %}
-        <p class="pastry__tagline">{{ post.tagline }}</p>
+        <h3>{{ pastry.title }}</h3>
+        {% if pastry.tagline %}
+        <p class="pastry__tagline">{{ pastry.tagline }}</p>
         {% endif %}
-        {% if post.description %}
-        <button class="more" type="button" data-opens="pasta-{{ post.modal-id }}">Описание и съставки</button>
+        {% if pastry.description %}
+        <button class="more" type="button" data-opens="pasta-{{ pastry.modal-id }}">Описание и съставки</button>
         {% endif %}
         </div>
-        {% if post.description %}
-        <dialog class="sheet" id="pasta-{{ post.modal-id }}" aria-labelledby="pasta-{{ post.modal-id }}-title">
+        {% if pastry.description %}
+        <dialog class="sheet" id="pasta-{{ pastry.modal-id }}" aria-labelledby="pasta-{{ pastry.modal-id }}-title">
           <div class="sheet__inner">
             <form method="dialog">
               <button class="sheet__close" aria-label="Затвори">×</button>
             </form>
-            <img src="img/portfolio/{{ post.img }}" alt="" width="2048" height="1152" loading="lazy">
+            <img src="/img/portfolio/{{ pastry.img }}-1280.webp" srcset="/img/portfolio/{{ pastry.img }}-640.webp 640w, /img/portfolio/{{ pastry.img }}-1280.webp 1280w" sizes="(max-width: 46rem) calc(100vw - 2rem), 44rem" alt="" width="1280" height="720" loading="lazy">
             <div class="sheet__body">
-              <h2 id="pasta-{{ post.modal-id }}-title">{{ post.title }}</h2>
-              <p class="sheet__text">{{ post.description }}</p>
-              {% if post.ingredients %}
+              <h2 id="pasta-{{ pastry.modal-id }}-title">{{ pastry.title }}</h2>
+              <p class="sheet__text">{{ pastry.description }}</p>
+              {% if pastry.ingredients %}
               <p class="label">Съставки</p>
               <ul class="chips" role="list">
-                {% for ingredient in post.ingredients %}<li{% if flagged contains ingredient %} class="flag"{% endif %}>{{ ingredient }}</li>{% endfor %}
+                {% for ingredient in pastry.ingredients %}<li{% if flagged contains ingredient %} class="flag"{% endif %}>{{ ingredient }}</li>{% endfor %}
               </ul>
               {% endif %}
             </div>

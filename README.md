@@ -1,32 +1,31 @@
-Freelancer Jekyll theme  
-=========================
+# ЕНАлекс
 
-Jekyll theme based on [Freelancer bootstrap theme ](http://startbootstrap.com/template-overviews/freelancer/)
+Website of ЕНАлекс, a café and pastry shop in Благоевград: https://enaleks.bg
 
-## How to use
- - Place a image in `/img/portfolio/`
- - Replace `your-email@domain.com` in `_config.yml` with your email address. Refer to [formspree](http://formspree.io/) for more information.
- - Create posts to display your projects. Use the follow as an example:
-```txt
----
-layout: default
-modal-id: 1
-date: 2020-01-18
-img: cabin.png
-alt: image-alt
-project-date: January 2020
-client: The Client
-category: Web Development
-description: The description of the project
+A one-page Jekyll site, published by GitHub Pages from `master`.
 
----
+## Run locally
+
+```sh
+jekyll serve
 ```
 
-## Demo
-View this jekyll theme in action [here](https://jeromelachaud.com/freelancer-theme)
+## Editing content
 
-## Screenshot
-![screenshot](https://raw.githubusercontent.com/jeromelachaud/freelancer-theme/master/screenshot.png)
+- **Pastries:** `_pastries/*.markdown`. Each file holds a pastry's `title`, a short `tagline`, the full `description`, its `ingredients` and `order` (its position on the page).
+- **Cakes:** `_cakes/*.markdown`. Each file holds a cake's `img`, `alt` and `caption`.
+- **Contact details, address and opening hours:** `_config.yml`.
 
----------
-For more details, read the [documentation](http://jekyllrb.com/)
+The `img` field holds the file name without its extension. Every photo exists in two widths:
+
+- pastries: `img/portfolio/<name>-640.webp` and `<name>-1280.webp`
+- cakes: `img/cakes/<name>-720.webp` and `<name>-1440.webp`
+
+To add a photo:
+
+```sh
+cwebp -q 78 -resize 640 0 photo.jpg -o img/portfolio/name-640.webp
+cwebp -q 78 -resize 1280 0 photo.jpg -o img/portfolio/name-1280.webp
+```
+
+Ingredients listed in `_includes/pastries.html` (`flagged`) are highlighted on the page so visitors who avoid nuts or gelatin can spot them.

@@ -23,7 +23,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; background: var(--fondant); color: var(--ink); font: 400 1.125rem/1.55 var(--body); }
+body { margin: 0; background: var(--fondant); color: var(--ink); font: 400 1.125rem/1.55 var(--body);
+  display: flex; flex-direction: column; min-height: 100dvh; }
+main { flex: 1; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 p { margin: 0; }
@@ -166,14 +168,16 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; line-heig
 
 /* Description sheet: big photo, readable text, ingredients as chips. */
 html:has(.sheet[open]) { overflow: hidden; }
+/* The width is also capped by the screen height, so on a short laptop screen the whole
+   16:9 photo still fits (about half the height) instead of being cropped. */
 .sheet {
-  width: min(44rem, 100% - 2rem); max-height: min(92dvh, 56rem); padding: 0; border: 0; border-radius: 1.25rem;
+  width: min(44rem, 100% - 2rem, 90dvh); max-height: min(92dvh, 56rem); padding: 0; border: 0; border-radius: 1.25rem;
   background: var(--cream); color: var(--ganache);
   box-shadow: 0 2rem 4rem -1rem rgb(42 18 11 / .6);
 }
 .sheet::backdrop { background: rgb(42 18 11 / .65); backdrop-filter: blur(4px); }
 .sheet__inner { position: relative; }
-.sheet img { width: 100%; aspect-ratio: 16 / 9; max-height: 34dvh; object-fit: cover; filter: saturate(1.3) contrast(1.06) brightness(1.03); }
+.sheet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(1.3) contrast(1.06) brightness(1.03); }
 .sheet__body { display: grid; gap: 1rem; justify-items: start; padding: clamp(1.5rem, 4vw, 2.5rem); }
 .sheet h2 { font-size: clamp(2.6rem, 7vw, 3.6rem); }
 .sheet__text { max-width: 60ch; font-size: 1.125rem; line-height: 1.65; text-wrap: pretty; }
@@ -181,11 +185,12 @@ html:has(.sheet[open]) { overflow: hidden; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: -.4rem 0 0; padding: 0; list-style: none; }
 .chips li { padding: .3em .85em; border-radius: 999px; background: var(--fondant); font-size: .95rem; font-weight: 600; }
 .chips .flag { background: var(--raspberry-deep); color: var(--cream); }
-/* Zero-height sticky bar: the × stays in view while a long text scrolls inside the sheet. */
-.sheet form { position: sticky; top: 0; z-index: 1; height: 0; display: flex; justify-content: flex-end; }
+/* Zero-height sticky bar: the × stays in view while a long text scrolls inside the sheet.
+   align-items: flex-start stops flex from stretching the button to the bar's 0 height. */
+.sheet form { position: sticky; top: 0; z-index: 1; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; }
 .sheet__close {
-  margin: .9rem; flex: none;
-  width: 2.75rem; aspect-ratio: 1; display: grid; place-items: center;
+  margin: .9rem; flex: none; padding: 0;
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: var(--cream); color: var(--ganache); cursor: pointer;
   font: 400 2rem/1 var(--body); box-shadow: 0 .4rem 1rem -.3rem rgb(42 18 11 / .5);
 }
@@ -271,3 +276,8 @@ html:has(.sheet[open]) { overflow: hidden; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
   padding: 1.5rem var(--gutter); background: #2a120b; color: rgb(255 248 241 / .72); font-size: .95rem;
 }
+
+/* 404 page */
+.notfound { display: grid; gap: 1.25rem; justify-items: center; max-width: 40rem; margin: 0 auto; padding: clamp(5rem, 14vw, 9rem) var(--gutter); text-align: center; }
+.notfound h1 { font-size: clamp(3.4rem, 9vw, 6rem); }
+.notfound p:not(.eyebrow) { color: var(--soft); }

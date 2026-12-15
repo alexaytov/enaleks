@@ -1,22 +1,15 @@
 {
   "name": "ЕНАлекс - Кафе-сладкарница в Благоевград",
   "short_name": "ЕНАлекс",
-  "description": "Уютна кафе-сладкарница в Благоевград. Предлагаме пресни домашни торти, сладкиши и кафе.",
-  "icons": [
-    {
-      "src": "/img/web-app-manifest-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/img/web-app-manifest-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ],
-  "theme_color": "#ffc4d3",
-  "background_color": "#ffffff",
-  "display": "standalone",
+  "description": "Кафе-сладкарница в Благоевград. Домашни пасти и торти по поръчка.",
+  "lang": "bg",
   "start_url": "/",
-  "lang": "bg"
+  "display": "standalone",
+  "background_color": "#fff8f1",
+  "theme_color": "#ffc4d3",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

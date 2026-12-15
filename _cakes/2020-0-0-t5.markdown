@@ -1,9 +1,8 @@
 ---
-layout: default
 modal-id: 105
 title: Торта
 date: 2014-07-15
-img: t5.jpg
+img: t5
 alt: Торта с логото на TikTok и надпис „Честит рожден ден, Филипка!“
 caption: TikTok
 ---

@@ -1,9 +1,9 @@
 ---
-layout: default
 modal-id: 104
 title: Торта
 date: 2014-07-15
-img: t4.jpg
+img: t4
+img_width: 960
 alt: Шоколадова торта с макарон и надпис „ЧРД, тате!“
 caption: За тате
 ---

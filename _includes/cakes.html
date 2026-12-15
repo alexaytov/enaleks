@@ -10,7 +10,7 @@
       {% for cake in site.cakes %}
       <li>
         <figure>
-          <img src="img/cakes/{{ cake.img }}" alt="{{ cake.alt }}" loading="lazy">
+          <img src="/img/cakes/{{ cake.img }}-720.webp" srcset="/img/cakes/{{ cake.img }}-720.webp 720w, /img/cakes/{{ cake.img }}-1440.webp {{ cake.img_width | default: 1440 }}w" sizes="{% if forloop.first %}(max-width: 34rem) 100vw, (max-width: 52rem) 100vw, 37rem{% else %}(max-width: 34rem) 100vw, (max-width: 52rem) 50vw, 18.5rem{% endif %}" alt="{{ cake.alt }}" width="720" height="540" loading="lazy">
           {% if cake.caption %}<figcaption class="tag"><span>{{ cake.caption }}</span></figcaption>{% endif %}
         </figure>
       </li>
